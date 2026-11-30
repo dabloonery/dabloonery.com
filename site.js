@@ -62,7 +62,7 @@
   $('#about').addEventListener('close', () => { log.hidden = true; egg.setAttribute('aria-expanded', 'false'); presses = 0; });
 
   /* ---- 5. Keyboard shortcuts ---- */
-  const ORDER = ['home', 'tirekick', 'rules', 'contact'];
+  const ORDER = ['home', 'tirekick', 'easement', 'rules', 'contact'];
   const current = () => (ORDER.includes(location.hash.slice(1)) ? location.hash.slice(1) : ORDER[0]);
   const go = (id) => { if (location.hash.slice(1) !== id) location.hash = id; };
   document.addEventListener('keydown', (e) => {
@@ -98,6 +98,7 @@
     ['Your theme choice is saved in this browser only. This site sets no cookies.'],
     ['The load time in the banner is measured in your browser each visit, not made up.'],
     ['Press the mark in the About box three times.'],
+    ['Easement keeps the code sections you pin in your browser. It has no server and no account.'],
   ].filter(([, needsKeys]) => keyboard || !needsKeys).map(([t]) => t);
   const tipEl = $('#tip');
   const nextTip = $('#next-tip');
