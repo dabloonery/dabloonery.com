@@ -91,7 +91,7 @@
   const TIPS = [
     ['Press <kbd>?</kbd> to see every keyboard shortcut.', true],
     ['<kbd>j</kbd> and <kbd>k</kbd> move to the next and previous tab.', true],
-    ['Tirekick can check Craigslist too. Switch it on in its settings.'],
+    ['Tirekick checks Craigslist too from its next update. Switch it on in its settings.'],
     ["Tirekick's AI is off until you add your own API key or point it at a model on your computer."],
     ['Reseller mode in Tirekick works out what something will sell for after repairs.'],
     ['Tirekick only reads pages you have open. It never opens or crawls a marketplace page by itself.'],
