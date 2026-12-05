@@ -214,6 +214,7 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
 .box--sv .box-title::before { background: #e05a3f; }
 :root[data-theme="light"] .box--sv .box-title::before { background: #c84b31; }
 .tag--sv { color: var(--ink); box-shadow: inset 0 0 0 1px #c84b31; }
+.tag--es { color: var(--ink); box-shadow: inset 0 0 0 1px #2f5d8a; }
 
 /* Policy pages (easement/privacy/): the h1 sits in the box title, an h2 for each part. */
 h1.box-title { font-size: var(--text-xs); }
