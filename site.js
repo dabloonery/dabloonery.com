@@ -98,7 +98,7 @@
     ['Your theme choice is saved in this browser only. This site sets no cookies.'],
     ['The load time in the banner is measured in your browser each visit, not made up.'],
     ['Press the mark in the About box three times.'],
-    ['Easement keeps the code sections you pin in your browser. It has no server and no account.'],
+    ['Easement keeps your pins in this browser. Nothing gets sent anywhere.'],
     ['Sieve works without any AI. Links &amp; Quotes Only saves the links and the lines you highlighted.'],
   ].filter(([, needsKeys]) => keyboard || !needsKeys).map(([t]) => t);
   const tipEl = $('#tip');
