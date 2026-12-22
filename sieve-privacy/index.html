@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sieve privacy policy · dabloonery</title>
-  <meta name="description" content="Sieve has no servers, no accounts and no analytics. Your pages and notes stay in your browser.">
+  <meta name="description" content="What Sieve stores, what it reads, and every place it can send something.">
   <link rel="canonical" href="https://dabloonery.com/sieve-privacy/">
   <meta name="theme-color" content="#1b1d21">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -54,55 +54,75 @@
             <div class="feature">
               <img src="../img/sieve-128.png" width="56" height="56" alt="">
               <div class="feature-text">
-                <p class="lead">Sieve has no servers, no accounts and no analytics, and the developer never sees your data.</p>
-                <p class="db-meta">Last updated December 6, 2026. Applies to the Sieve browser extension, version 1.0.0 and later.</p>
+                <p class="lead">Sieve has no server of its own, no accounts and no analytics. I never see your pages or your notes.</p>
+                <p class="db-meta">Last updated December 22, 2026. Applies to the Sieve browser extension, version 1.0.0 and later.</p>
               </div>
             </div>
 
-            <p>Sieve is a Chrome extension that saves a short brief of the tabs you choose so you can close them and reopen them later. This policy explains what Sieve does with information.</p>
+            <p>Sieve is a Chrome extension that saves a short note of the tabs you choose, so you can close them and reopen them later. (Version 1.0.0 calls the note a "brief".) Out of the box, it sends nothing to any website or online service. The features that can are listed below, and each one stays off until you set it up. Parts marked 1.0.1 are not in version 1.0.0.</p>
 
             <h2>What Sieve stores</h2>
             <p>Sieve keeps the following in Chrome's local storage, on your computer only:</p>
             <ul class="plain">
-              <li>your settings, such as which AI provider you use, its address, and its API key if your own server needs one;</li>
+              <li>your settings, such as which AI provider you use, its address, and its API key if it needs one;</li>
               <li>quotes you save with Alt+S or the right-click menu, with the page title and address (up to 100);</li>
-              <li>your most recent brief;</li>
-              <li>up to 25 closed sessions, each with its brief and the titles and addresses of the closed tabs;</li>
+              <li>your most recent note, with any paper details or archive links you had Sieve add;</li>
+              <li>up to 25 closed sessions, each with its note and the titles and addresses of the closed tabs;</li>
               <li>custom instructions, if you wrote any;</li>
               <li>the version number of Sieve you first installed.</li>
             </ul>
             <p>You can delete saved quotes and closed sessions inside Sieve. Removing the extension deletes everything it stored.</p>
 
             <h2>What Sieve reads</h2>
-            <p>Sieve reads a page only when you ask it to: when you tick a tab and press Distill, save a quote, or save and close tabs. It reads the page's title, address and main text. To show the tab list, Sieve also reads the titles and addresses of the tabs open in the window and the names of your tab groups. It keeps them only as part of a brief or a closed session you save. It does not read pages in the background, and it does not keep any script running inside pages.</p>
+            <p>Sieve reads a page only when you ask it to: when you tick tabs and have it write a note or save and close them, or when you save a quote. It reads the page's title, address, main text, and details such as the author and date. If a ticked tab is asleep, Sieve reloads it first, so that website sees an ordinary visit. To show the tab list, Sieve also reads the titles and addresses of the tabs open in the window and the names of your tab groups. It keeps them only as part of a note or a closed session you save. It does not read pages in the background, and it does not keep any script running inside pages.</p>
 
             <h2>Where page text goes</h2>
-            <p>Page text goes only to the AI provider you choose in Settings:</p>
+            <p>If you use AI, Sieve sends it the text, titles and addresses of the pages you ticked, the saved quotes in the note, and any custom instructions you wrote. That goes only to the AI you choose in Settings:</p>
             <ul class="plain">
-              <li><strong>Ollama</strong> runs on your own computer. Text does not leave your computer.</li>
-              <li><strong>Chrome's built-in AI</strong> runs inside Chrome on your device. Text does not leave your computer.</li>
-              <li><strong>Your own server.</strong> If you enter an OpenAI-compatible address, page text is sent to that address. That server's own privacy terms apply. Sieve sends nothing to it unless you set it up.</li>
-              <li><strong>Links &amp; Quotes Only</strong> uses no AI. Nothing is sent anywhere.</li>
+              <li><strong>Ollama</strong> runs on your own computer, so the text stays there. If you change the address in Settings to another computer, it goes to that computer.</li>
+              <li><strong>Chrome's built-in AI</strong> runs inside Chrome on your device. The text stays on your computer.</li>
+              <li><strong>A server you choose.</strong> If you enter the address of an OpenAI-compatible server, the text goes to that address, along with your API key if you entered one. With a server on your own computer, such as llama.cpp or LM Studio, it stays there.</li>
+              <li><strong>OpenRouter, or another online AI service,</strong> is a company's server on the internet. If you choose one, your page text leaves your computer. OpenRouter passes it to the company that runs the model you picked, and is also told that the request came from Sieve. Their privacy terms apply, so read them before you use Sieve on private pages: <a href="https://openrouter.ai/privacy">OpenRouter's privacy policy</a>.</li>
+              <li><strong>No AI.</strong> Links &amp; Quotes Only sends page text nowhere.</li>
             </ul>
+            <p>Sieve also asks the AI server you chose for its list of models, to check that it's working. That request has your API key in it, if you entered one, but nothing from your pages.</p>
+
+            <h2>Paper lookups (1.0.1, off by default)</h2>
+            <p>If you turn on "Look up papers" in Settings and a tab in your note is a research paper, Sieve sends that paper's ID (its DOI, arXiv ID or PubMed ID) to <a href="https://www.semanticscholar.org/">Semantic Scholar</a> to get the citation, authors and abstract. If Semantic Scholar is busy or doesn't know the paper, Sieve sends the ID to <a href="https://openalex.org/">OpenAlex</a> instead. This works with every kind of note, including Links &amp; Quotes Only. Sieve doesn't send them the page's text, its address, or anything about your other tabs. Chrome asks you to allow those two sites when you turn it on.</p>
+
+            <h2>Archiving pages (1.0.1, off by default)</h2>
+            <p>If you turn on "Archive sources" in Settings, notes get an Archive button. When you press it, Sieve sends the address of each page in the note to the <a href="https://archive.org/">Internet Archive</a>, which saves a copy in its Wayback Machine. Sieve doesn't send the page's text or your note.</p>
+            <p><strong>Those copies are public, and Sieve can't delete them.</strong> Sieve skips local and private-network addresses, but it can't tell whether another address is private. Don't use the button on a note that includes a private sharing link. Chrome asks you to allow the Internet Archive's sites when you turn it on.</p>
+
+            <h2>Zotero and Obsidian (off by default)</h2>
+            <p>These are apps on your own computer, and Sieve sends to them only when you ask it to.</p>
+            <ul class="plain">
+              <li><strong>Zotero (1.0.1).</strong> The Zotero button hands the titles, addresses, authors and dates of the note's pages, and the details of any papers, to the Zotero app. If Zotero isn't open, Sieve saves them as a file in your downloads instead.</li>
+              <li><strong>Obsidian.</strong> Sieve hands the note to the Obsidian app.</li>
+            </ul>
+            <p>If you have either app set to sync, it may then upload what it received. That is between you and the app.</p>
+
+            <h2>What outside services can see</h2>
+            <p>Any website or online service that Sieve contacts can see your IP address, as it would if you visited it yourself. What it keeps is up to its own privacy policy. Sieve doesn't send Semantic Scholar, OpenAlex or the Internet Archive your name, an account, or cookies.</p>
 
             <h2>What Sieve does not do</h2>
             <ul class="plain">
               <li>No analytics, tracking pixels, crash reporting or usage statistics.</li>
               <li>No advertising.</li>
-              <li>No selling, sharing or transferring of your data.</li>
+              <li>No selling your data, and no sending it anywhere except as described on this page.</li>
               <li>No account or sign-in.</li>
               <li>No payments. Sieve is free and has nothing to buy.</li>
             </ul>
 
             <h2>Permissions</h2>
-            <p>Chrome asks before Sieve can read sites other than the one you are on. You can remove that access at any time in chrome://extensions, under Sieve, Site access.</p>
+            <p>Chrome asks before Sieve can read sites other than the one you are on. If you allow all sites, that also covers the services above, so Chrome may not ask again when you turn one on. The settings themselves still start off. You can remove that access at any time in chrome://extensions, under Sieve, Site access.</p>
 
             <h2>Changes</h2>
             <p>If this policy changes, the new version will be posted at this address with a new date.</p>
 
             <h2>Contact</h2>
             <p>Sieve's code is public, so you can check all of this yourself: <a href="https://github.com/dabloonery/sieve">github.com/dabloonery/sieve</a>.</p>
-            <p>Questions about this policy: use the Support tab on Sieve's Chrome Web Store page, or open an issue at <a href="https://github.com/dabloonery/sieve/issues">github.com/dabloonery/sieve</a>. More about Sieve: <a href="../#sieve">Sieve on dabloonery.com</a>.</p>
+            <p>Questions about this policy: email <a href="mailto:hello@dabloonery.com">hello@dabloonery.com</a>, use the Support tab on Sieve's Chrome Web Store page, or open an issue at <a href="https://github.com/dabloonery/sieve/issues">github.com/dabloonery/sieve</a>. More about Sieve: <a href="../#sieve">Sieve on dabloonery.com</a>.</p>
           </div>
         </article>
       </main>
