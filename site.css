@@ -210,10 +210,10 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
 /* Easement's box gets its drafting-blue marker (brands/easement tokens), light and dark. */
 .box--es .box-title::before { background: #86aedc; }
 :root[data-theme="light"] .box--es .box-title::before { background: #2f5d8a; }
-/* Sieve's box gets its terracotta marker (brands/sieve: #E05A3F dark, #C84B31 light). */
-.box--sv .box-title::before { background: #e05a3f; }
-:root[data-theme="light"] .box--sv .box-title::before { background: #c84b31; }
-.tag--sv { color: var(--ink); box-shadow: inset 0 0 0 1px #c84b31; }
+/* Sieve's box gets its turquoise marker (brands/sieve: #2BB5A3 dark, #108274 light). */
+.box--sv .box-title::before { background: #2bb5a3; }
+:root[data-theme="light"] .box--sv .box-title::before { background: #108274; }
+.tag--sv { color: var(--ink); box-shadow: inset 0 0 0 1px #108274; }
 .tag--es { color: var(--ink); box-shadow: inset 0 0 0 1px #2f5d8a; }
 
 /* Policy pages (easement/privacy/): the h1 sits in the box title, an h2 for each part. */
