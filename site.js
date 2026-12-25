@@ -78,15 +78,7 @@
     }
   });
 
-  /* ---- 6. How fast this page loaded, measured, not made up ---- */
-  const showLoad = () => {
-    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    const ms = nav && nav.domContentLoadedEventEnd ? nav.domContentLoadedEventEnd : performance.now();
-    $('#load-time').textContent = `${Math.max(1, Math.round(ms))} ms`;
-  };
-  if (document.readyState === 'complete') showLoad(); else window.addEventListener('load', showLoad);
-
-  /* ---- 7. Tips: every tip once, in a shuffled order, then a new round. Keyboard tips only where there's a keyboard. ---- */
+  /* ---- 6. Tips: every tip once, in a shuffled order, then a new round. Keyboard tips only where there's a keyboard. ---- */
   const keyboard = window.matchMedia('(hover: hover)').matches;
   const TIPS = [
     ['Press <kbd>?</kbd> to see every keyboard shortcut.', true],

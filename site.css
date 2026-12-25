@@ -27,14 +27,8 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
 .brand { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
 .brand > span { display: grid; gap: 2px; }
 .brand-name { font: var(--display-weight) 1.75rem/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; }
-.brand-sub { font: var(--text-xs) var(--font-mono); color: var(--muted); }
+.brand-sub { font: var(--text-xs) var(--font-mono); color: var(--muted); white-space: nowrap; }
 .brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-.banner-stats { display: flex; margin: 0; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--sunken); box-shadow: var(--recess); }
-.banner-stats div { padding: 6px 14px; display: grid; gap: 1px; text-align: right; }
-.banner-stats div + div { border-left: 1px solid var(--rule); }
-.banner-stats dt { font: 500 10px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.banner-stats dd { margin: 0; font: 600 var(--text-base)/1.2 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---- Tabs ---- */
 .tabs { background: var(--surface); border: 1px solid var(--line); border-top: 0; padding: var(--space-2) var(--space-2) 0; }
@@ -136,7 +130,7 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
 .side-list a:hover { background: var(--raised-hover); }
 .side-list .nm { flex: 1; }
 .side-list .db-status { font-weight: 400; }
-.side-list img { border-radius: 4px; flex: none; }
+.side-list img { border-radius: 2px; flex: none; }
 .tool-glyph {
   display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 4px;
   background: var(--raised-hover); border: 1px solid var(--line); color: var(--ink-soft); font: 600 10px/1 var(--font-mono);
@@ -191,8 +185,6 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
   .tabs, .frame { border-left: 0; border-right: 0; }
   .banner { padding: var(--space-3) var(--space-4); }
   .brand-name { font-size: 1.4rem; }
-  .banner-stats { width: 100%; }
-  .banner-stats div { flex: 1; text-align: left; }
   .frame { padding: var(--space-3); gap: var(--space-3); }
   .box-row { grid-template-columns: 1fr; }
   .feature { flex-direction: column; gap: var(--space-3); }
@@ -210,10 +202,10 @@ body { font-size: var(--text-sm); line-height: 1.5; background: var(--sunken); }
 /* Easement's box gets its drafting-blue marker (brands/easement tokens), light and dark. */
 .box--es .box-title::before { background: #86aedc; }
 :root[data-theme="light"] .box--es .box-title::before { background: #2f5d8a; }
-/* Sieve's box gets its terracotta marker (brands/sieve: #E05A3F dark, #C84B31 light). */
-.box--sv .box-title::before { background: #e05a3f; }
-:root[data-theme="light"] .box--sv .box-title::before { background: #c84b31; }
-.tag--sv { color: var(--ink); box-shadow: inset 0 0 0 1px #c84b31; }
+/* Sieve's box gets its turquoise marker (brands/sieve: #2BB5A3 dark, #108274 light). */
+.box--sv .box-title::before { background: #2bb5a3; }
+:root[data-theme="light"] .box--sv .box-title::before { background: #108274; }
+.tag--sv { color: var(--ink); box-shadow: inset 0 0 0 1px #108274; }
 .tag--es { color: var(--ink); box-shadow: inset 0 0 0 1px #2f5d8a; }
 
 /* Policy pages (easement/privacy/): the h1 sits in the box title, an h2 for each part. */
@@ -257,15 +249,11 @@ h1.box-title { font-size: var(--text-xs); }
 .tip { display: grid; gap: var(--space-2); justify-items: start; }
 .tip p { margin: 0; min-height: 3em; }
 
-.banner-stats { flex-wrap: wrap; }
 @media (max-width: 560px) {
   .box-row { grid-template-columns: 1fr; }
   .feature--split { padding-right: var(--space-3); }
   .peek { width: 100%; height: 150px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
   .peek img { width: 220px; margin: 0 auto; }
-  .banner-stats div { flex: 1 0 40%; }
-  .banner-stats div:nth-child(3) { border-left: 0; }
-  .banner-stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .profile .db-mark { display: none; }
   .profile-facts div { grid-template-columns: 1fr; gap: 0; }
 }
@@ -277,6 +265,11 @@ h1.box-title { font-size: var(--text-xs); }
 .tk-wordmark .wm-i { position: relative; display: inline-block; }
 .tk-wordmark .wm-i::after { content: ""; position: absolute; left: 50%; top: .075em; width: .19em; height: .19em; margin-left: -.095em; border-radius: 50%; background: #ff8f3a; }
 a.tk-wordmark:hover { text-decoration: none; opacity: .85; }
+/* Easement's and Sieve's wordmarks: Zilla Slab Bold and Fraunces Bold, each file cut to the letters of its word. */
+@font-face { font-family: "Easement Wordmark"; src: url("fonts/easement-wordmark.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sieve Wordmark"; src: url("fonts/sieve-wordmark.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+.es-wordmark, .sv-wordmark { font: 700 1.75rem/1 "Easement Wordmark", Rockwell, Georgia, serif; font-stretch: 100%; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; }
+.sv-wordmark { font-family: "Sieve Wordmark", Georgia, serif; }
 
 /* Buttons: every button is the same raised key with a 2px edge that presses down, so Tirekick's
    button isn't the only raised thing. Tirekick's keeps its own colors and pill shape. */
